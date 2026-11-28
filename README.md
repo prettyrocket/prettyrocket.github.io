@@ -1,6 +1,6 @@
-# Pretty Rocket
+# prettyrocket.github.io
 
-Scaffolded with [create-prettyrocket-app](https://www.npmjs.com/package/create-prettyrocket-app):
+Scaffolded with [create-prettyrocket-app](https://github.com/prettyrocket/create-prettyrocket-app):
 Vite + React + TypeScript + MUI, deployed to GitHub Pages.
 
 Requires Node 22 or newer.
@@ -24,22 +24,21 @@ src/
 ├─ main.tsx              # providers: React Query → MUI theme → router
 ├─ routes.tsx            # route table + navItems for the app bar
 ├─ theme.ts              # MUI theme; change ACCENT first
-├─ api.ts                # fetchJson + example query (useLinks)
+├─ api.ts                # fetchJson (unused for now)
 ├─ queryClient.ts        # TanStack Query defaults
 ├─ layouts/RootLayout.tsx
+├─ data/projects.ts      # projects listed on the home page: edit this
 ├─ pages/                # one component per route
-├─ components/           # shared components (ErrorPage, ColorModeToggle)
+├─ components/           # shared components (cards, header, footer)
 ├─ hooks/                # useLocalStorage
 └─ test/                 # setup + renderWithProviders / renderRoute helpers
-public/                  # served as-is (favicon, links.json)
+public/                  # served as-is (favicon)
 ```
 
-- **App title:** `VITE_APP_TITLE` in `.env` (browser tab and app bar).
+- **App title:** `VITE_APP_TITLE` in `.env` (browser tab).
 - **Add a page:** create it in `src/pages/`, add a route in `routes.tsx`, and
   add it to `navItems` if it belongs in the app bar.
 - **Imports:** use `@/` for anything under `src/`.
-- **Example content:** the Home page's click counter and docs list show the
-  patterns below; delete them (and `public/links.json`) when you start.
 
 ## Theme and dark mode
 
@@ -63,7 +62,7 @@ const [favorites, setFavorites] = useLocalStorage<string[]>('favorites', []);
 
 **Fetching** — use TanStack Query with `fetchJson` from `src/api.ts` (it throws
 an `HttpError` with `.status` on non-2xx responses, so errors reach `isError`).
-Paths like `links.json` or `/data/items.json` load files from `public/`;
+Paths like `/data/items.json` load files from `public/`;
 absolute URLs call APIs directly. Queries retry network and server errors
 twice, but not 4xx responses:
 
@@ -101,31 +100,19 @@ localStorage is cleared and mocks are restored after each test.
 ## Deploying
 
 Pushing to `main` runs `.github/workflows/deploy.yml`: lint, format check,
-tests, build, then deploy to GitHub Pages at `https://<user>.github.io/<repo>/`.
+tests, build, then deploy to GitHub Pages at `https://prettyrocket.github.io/`.
 Pull requests run the same checks without deploying.
 
-If the repo was created by create-prettyrocket-app, `main` has two rulesets
-(**Settings → Rules → Rulesets**): nobody can delete or force-push it, and
-changes need a PR whose `build` job passed. You, as the owner, can bypass that
-second one and push to `main` directly; everyone else, Dependabot included,
-waits for green CI. (If you skipped the CLI's GitHub step, the repo has none;
-add them under Settings → Rules.)
 If Pages isn't enabled yet: **Settings → Pages → Source: GitHub Actions**.
 
 How the pieces fit:
 
-- **Base path.** A project site is served from `/<repo>/`, so the workflow
-  builds with `BASE_PATH=/<repo>/`; Vite prefixes asset URLs with it and the
-  router uses it as its basename. For a **custom domain** or a
-  `<user>.github.io` repo the site is at the root: change the workflow to
-  `BASE_PATH: /`.
-- **`404.html`.** GitHub Pages has no SPA fallback: opening `/<repo>/about`
+- **Base path.** This is a `<user>.github.io` repo, so the site is at the root
+  and the workflow builds with `BASE_PATH: /`.
+- **`404.html`.** GitHub Pages has no SPA fallback: opening `/about`
   directly would 404. The workflow copies `index.html` to `404.html`, so Pages
   serves the app for unknown paths and the router takes over. Keep that step.
-- **Preview the Pages build locally:**
-  `BASE_PATH=/<repo>/ npm run build && npm run preview`, then open
-  `http://localhost:4173/<repo>/`. (In Git Bash on Windows, prefix with
-  `MSYS_NO_PATHCONV=1` so the path isn't rewritten.)
+- **Preview the Pages build locally:** `npm run build && npm run preview`.
 
 ## Bundle size
 

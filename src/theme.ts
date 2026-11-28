@@ -1,8 +1,10 @@
 import { createTheme, lighten } from '@mui/material/styles';
 
-// Per-app accent color: change this first when starting a new app. Pick one
-// dark enough for white text (the light-mode app bar).
+// Per-app accent color: change this first when starting a new app.
 const ACCENT = '#6750a4';
+
+/** The profile banner's background, used for the app bar in both color modes. */
+export const CHARCOAL = '#1f1f1f';
 
 export const theme = createTheme({
   // CSS variables let MUI switch light/dark without re-rendering, and persist

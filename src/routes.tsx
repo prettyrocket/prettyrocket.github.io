@@ -6,11 +6,8 @@ import { AboutPage } from '@/pages/AboutPage';
 import { HomePage } from '@/pages/HomePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 
-/** Nav links shown in the app bar, in order. */
-export const navItems = [
-  { to: '/', label: 'Home' },
-  { to: '/about', label: 'About' },
-];
+/** Nav links shown in the app bar, in order. The banner there links home. */
+export const navItems = [{ to: '/about', label: 'About' }];
 
 export const routes: RouteObject[] = [
   {

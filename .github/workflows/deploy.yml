@@ -34,8 +34,8 @@ jobs:
       - run: npm test
       - run: npm run build
         env:
-          # Project Pages sites are served from /<repo>/.
-          BASE_PATH: /${{ github.event.repository.name }}/
+          # A <user>.github.io site is served from the root.
+          BASE_PATH: /
       # GitHub Pages serves 404.html for unknown paths; making it the app lets
       # the client-side router handle deep links like /<repo>/about.
       - run: cp dist/index.html dist/404.html
